@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Galerie — Portfolio</title>
+  <meta name="description" content="Portfolio photographique.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="index.html">Portfolio</a>
+    <nav class="site-nav">
+      <a href="gallery.html" aria-current="page">Galerie</a>
+      <a href="about.html">À propos</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+  <main class="page">
+    <h1 class="page-title">Galerie</h1>
+    <div class="grid" id="grid"></div>
+  </main>
+  <footer class="site-footer">© <script>document.write(new Date().getFullYear())</script> — Tous droits réservés</footer>
+  <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Visualiseur de photos">
+    <button class="close" type="button" aria-label="Fermer">&times;</button>
+    <button class="prev" type="button" aria-label="Photo précédente">&#8592;</button>
+    <img alt="">
+    <button class="next" type="button" aria-label="Photo suivante">&#8594;</button>
+    <div class="caption"></div>
+    <div class="count"></div>
+  </div>
+  <script src="js/photos.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
