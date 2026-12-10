@@ -292,3 +292,15 @@ body.no-scroll { overflow: hidden; }
 /* Vidéos */
 .videos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 16px; margin-top: 24px; }
 .videos video { width: 100%; aspect-ratio: 16 / 9; background: #000; }
+
+/* Catégories sur l'accueil */
+.hero-categories { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 2rem; }
+.hero-categories a { font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase; border: 1px solid var(--muted); border-radius: 999px; padding: 6px 16px; transition: border-color 0.3s; }
+.hero-categories a:hover, .hero-categories a:focus-visible { border-color: var(--fg); }
+.hero-sub { color: var(--muted); letter-spacing: 0.1em; }
+/* Accueil : tout tient sur un écran, sous l'en-tête. */
+.home .hero { min-height: calc(100vh - 7rem); min-height: calc(100svh - 7rem); padding-top: 1rem; padding-bottom: 1.5rem; }
+.home .hero-categories { margin-top: 1rem; }
+.home .hero-foot { margin-top: 1rem; }
+.home .hero-text h1 { font-size: clamp(1.6rem, 3.5vw, 2.8rem); }
+.home .hero-text a { margin-top: 0.5rem; }

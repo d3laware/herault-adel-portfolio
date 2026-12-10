@@ -32,7 +32,6 @@ const PHOTOS = [
   { file: "P1080593.jpg", w: 900, h: 507, camera: "Lumix FZ45", category: "paysage" },
   { file: "P1080594.jpg", w: 507, h: 900, camera: "Lumix FZ45", category: "paysage" },
   { file: "P1080620.jpg", w: 508, h: 900, camera: "Lumix FZ45", category: "paysage" },
-  { file: "P1080688-2.jpg", w: 590, h: 900, camera: "Lumix FZ45", category: "sport" },
   { file: "P1080688-3.jpg", w: 590, h: 900, camera: "Lumix FZ45", category: "sport" },
   { file: "P1080689.jpg", w: 639, h: 900, camera: "Lumix FZ45", category: "sport" },
   { file: "P1090128-2.jpg", w: 900, h: 897, camera: "Lumix FZ45", category: "architecture" },

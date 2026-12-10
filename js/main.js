@@ -103,7 +103,13 @@ if (grid && filters) {
     b.addEventListener("click", () => choose(key));
     filters.appendChild(b);
   });
-  choose("tout");
+  // Permet d'arriver directement sur une catégorie : gallery.html#sport
+  const fromHash = () => {
+    const key = location.hash.slice(1);
+    choose(choices.some(([k]) => k === key) ? key : "tout");
+  };
+  window.addEventListener("hashchange", fromHash);
+  fromHash();
 }
 
 // ---------- Visualiseur plein écran ----------
