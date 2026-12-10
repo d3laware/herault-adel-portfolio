@@ -281,3 +281,14 @@ body.no-scroll { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }
+
+/* Catégories */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+.filters button { font: inherit; color: inherit; background: none; border: 1px solid currentColor; border-radius: 999px; padding: 6px 16px; cursor: pointer; opacity: 0.6; }
+.filters button:hover, .filters button[aria-pressed="true"] { opacity: 1; }
+.filters button[aria-pressed="true"] { text-decoration: underline; text-underline-offset: 4px; }
+.grid [hidden], .videos[hidden] { display: none !important; }
+
+/* Vidéos */
+.videos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 16px; margin-top: 24px; }
+.videos video { width: 100%; aspect-ratio: 16 / 9; background: #000; }

@@ -51,9 +51,59 @@ if (grid) {
     lazyObserver.observe(img);
 
     btn.appendChild(img);
+    btn.dataset.category = photo.category;
     btn.addEventListener("click", () => openViewer(i));
     grid.appendChild(btn);
   });
+}
+
+// ---------- Catégories et vidéos ----------
+const CATEGORY_LABELS = {
+  paysage: "Paysages & nature",
+  architecture: "Architecture",
+  rue: "Rue",
+  portrait: "Portraits",
+  sport: "Sport",
+};
+// Photos de la catégorie affichée : le visualiseur ne parcourt que celles-ci.
+let visible = typeof PHOTOS !== "undefined" ? PHOTOS : [];
+
+const filters = document.getElementById("filters");
+if (grid && filters) {
+  const videos = document.getElementById("videos");
+  VIDEOS.forEach((name, i) => {
+    const video = document.createElement("video");
+    video.src = "images/videos/" + encodeURIComponent(name) + ".mp4";
+    video.poster = "images/videos/" + encodeURIComponent(name) + ".jpg";
+    video.controls = true;
+    video.muted = true;
+    video.loop = true;
+    video.playsInline = true;
+    video.preload = "none";
+    video.setAttribute("aria-label", "Vidéo " + (i + 1));
+    videos.appendChild(video);
+  });
+
+  const choose = (key) => {
+    visible = PHOTOS.filter((p) => key === "tout" || p.category === key);
+    [...grid.children].forEach((btn) => {
+      btn.hidden = !(key === "tout" || btn.dataset.category === key);
+    });
+    videos.hidden = !(key === "tout" || key === "videos");
+    if (videos.hidden) videos.querySelectorAll("video").forEach((v) => v.pause());
+    [...filters.children].forEach((b) => b.setAttribute("aria-pressed", b.dataset.key === key));
+  };
+
+  const choices = [["tout", "Tout"], ...Object.entries(CATEGORY_LABELS), ["videos", "Vidéos"]];
+  choices.forEach(([key, label]) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = label;
+    b.dataset.key = key;
+    b.addEventListener("click", () => choose(key));
+    filters.appendChild(b);
+  });
+  choose("tout");
 }
 
 // ---------- Visualiseur plein écran ----------
@@ -66,17 +116,17 @@ if (viewer) {
   const caption = viewer.querySelector(".caption");
 
   const show = (i) => {
-    current = (i + PHOTOS.length) % PHOTOS.length;
-    const photo = PHOTOS[current];
+    current = (i + visible.length) % visible.length;
+    const photo = visible[current];
     vImg.classList.add("loading");
     vImg.onload = () => vImg.classList.remove("loading");
     vImg.src = largeUrl(photo.file);
     vImg.alt = photo.title || "Photo " + (current + 1);
     caption.textContent = photo.camera || "";
-    count.textContent = current + 1 + " / " + PHOTOS.length;
+    count.textContent = current + 1 + " / " + visible.length;
     // Précharge les voisines pour une navigation fluide.
     [current + 1, current - 1].forEach((n) => {
-      new Image().src = largeUrl(PHOTOS[(n + PHOTOS.length) % PHOTOS.length].file);
+      new Image().src = largeUrl(visible[(n + visible.length) % visible.length].file);
     });
   };
 
@@ -84,7 +134,7 @@ if (viewer) {
     lastFocus = document.activeElement;
     viewer.classList.add("open");
     document.body.classList.add("no-scroll");
-    show(i);
+    show(visible.indexOf(PHOTOS[i]));
     viewer.querySelector(".close").focus();
   };
 
