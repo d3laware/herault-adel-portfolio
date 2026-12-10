@@ -73,65 +73,22 @@ body::before {
   filter: blur(40px) brightness(0.35) saturate(1.1);
 }
 
-.hero {
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
-  min-height: 100svh;
-  padding: 6rem var(--pad) 2.5rem;
-}
+.home-main { padding: 1rem var(--pad) 3rem; max-width: 80rem; margin: 0 auto; }
 
-.hero-row {
-  flex: 1;
-  min-height: 0;
-  display: flex;
-  align-items: center;
-  gap: clamp(0.5rem, 1.2vw, 1.2rem);
-}
+.intro { text-align: center; margin: 1rem 0 2.5rem; }
+.intro h1 { font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 200; letter-spacing: 0.3em; text-transform: uppercase; }
+.intro p { font-size: 0.8rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--muted); margin-top: 0.5rem; }
 
-.hero-row img {
-  box-sizing: content-box;
-  min-width: 0;
-  height: auto;
-  border: var(--frame) solid var(--paper);
-}
-
-.hero-foot {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 1rem 2rem;
-  margin-top: 2rem;
-}
-
-.hero-name {
-  font-size: 0.85rem;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-.hero-text h1 {
-  font-size: clamp(1.8rem, 5vw, 3.5rem);
-  font-weight: 200;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-}
-
-.hero-text a {
-  display: inline-block;
-  margin-top: 1rem;
-  font-size: 0.8rem;
-  letter-spacing: 0.25em;
-  text-transform: uppercase;
-  border-bottom: 1px solid currentColor;
-  padding-bottom: 0.2rem;
-}
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
+.card { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; }
+.card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s ease; }
+.card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 55%, rgba(0, 0, 0, 0.65)); }
+.card span { position: absolute; z-index: 1; left: 0; right: 0; bottom: 1.2rem; text-align: center; font-size: 0.85rem; letter-spacing: 0.3em; text-transform: uppercase; }
+.card:hover img, .card:focus-visible img { transform: scale(1.05); }
 
 @media (max-width: 700px) {
-  .hero-row { flex-direction: column; align-items: stretch; }
-  .hero-row img { flex: none !important; width: 100%; }
+  .cards { grid-template-columns: repeat(2, 1fr); gap: 0.5rem; }
+  .card span { font-size: 0.7rem; letter-spacing: 0.2em; }
 }
 
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
@@ -165,37 +122,40 @@ main.page { padding: 3rem var(--pad) 6rem; }
   color: var(--muted);
 }
 
-/* ---------- Galerie ---------- */
-.grid {
-  columns: 320px;
-  column-gap: clamp(1rem, 2.5vw, 2rem);
+/* ---------- Galerie : une photo après l'autre, en grand ---------- */
+.filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 2rem; margin-bottom: 3rem; }
+.filters button {
+  font: inherit;
+  font-size: 0.75rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: none;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  padding: 0.3rem 0;
+  cursor: pointer;
+  transition: color 0.3s, border-color 0.3s;
 }
+.filters button:hover, .filters button[aria-pressed="true"] { color: var(--fg); border-color: var(--fg); }
+
+.grid { display: flex; flex-direction: column; align-items: center; gap: clamp(2rem, 6vw, 5rem); }
 
 .grid button {
   all: unset;
   display: block;
   box-sizing: border-box;
-  width: 100%;
-  margin-bottom: clamp(1rem, 2.5vw, 2rem);
-  break-inside: avoid;
-  overflow: hidden;
+  width: min(100%, calc(92vh * var(--ratio)));
   cursor: zoom-in;
-  padding: var(--frame);
-  background: var(--paper);
 }
 
 .grid button:focus-visible { outline: 1px solid var(--fg); outline-offset: 4px; }
+.grid img { width: 100%; height: auto; opacity: 0; transition: opacity 0.8s ease; }
+.grid img.loaded { opacity: 1; }
+.grid [hidden], .videos[hidden] { display: none !important; }
 
-.grid img {
-  width: 100%;
-  height: auto;
-  opacity: 0;
-  transform: scale(1.02);
-  transition: opacity 0.8s ease, transform 0.8s ease;
-}
-
-.grid img.loaded { opacity: 1; transform: none; }
-.grid button:hover img { transform: scale(1.04); }
+.videos { display: flex; flex-direction: column; align-items: center; gap: inherit; width: 100%; }
+.videos video { width: min(100%, calc(92vh * 16 / 9)); aspect-ratio: 16 / 9; background: #000; }
 
 /* ---------- Pied de page ---------- */
 .site-footer {
@@ -282,25 +242,6 @@ body.no-scroll { overflow: hidden; }
   * { animation: none !important; transition: none !important; }
 }
 
-/* Catégories */
-.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
-.filters button { font: inherit; color: inherit; background: none; border: 1px solid currentColor; border-radius: 999px; padding: 6px 16px; cursor: pointer; opacity: 0.6; }
-.filters button:hover, .filters button[aria-pressed="true"] { opacity: 1; }
-.filters button[aria-pressed="true"] { text-decoration: underline; text-underline-offset: 4px; }
-.grid [hidden], .videos[hidden] { display: none !important; }
-
-/* Vidéos */
-.videos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 16px; margin-top: 24px; }
-.videos video { width: 100%; aspect-ratio: 16 / 9; background: #000; }
-
-/* Catégories sur l'accueil */
-.hero-categories { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 2rem; }
-.hero-categories a { font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase; border: 1px solid var(--muted); border-radius: 999px; padding: 6px 16px; transition: border-color 0.3s; }
-.hero-categories a:hover, .hero-categories a:focus-visible { border-color: var(--fg); }
-.hero-sub { color: var(--muted); letter-spacing: 0.1em; }
-/* Accueil : tout tient sur un écran, sous l'en-tête. */
-.home .hero { min-height: calc(100vh - 7rem); min-height: calc(100svh - 7rem); padding-top: 1rem; padding-bottom: 1.5rem; }
-.home .hero-categories { margin-top: 1rem; }
-.home .hero-foot { margin-top: 1rem; }
-.home .hero-text h1 { font-size: clamp(1.6rem, 3.5vw, 2.8rem); }
-.home .hero-text a { margin-top: 0.5rem; }
+/* La galerie est centrée et laisse un maximum de place aux photos. */
+.gallery main.page { padding: 1rem clamp(0.5rem, 2vw, 2rem) 5rem; }
+.gallery .page-title { text-align: center; margin-bottom: 2rem; }

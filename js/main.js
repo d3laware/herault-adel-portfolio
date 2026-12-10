@@ -1,26 +1,19 @@
 const largeUrl = (file) => "images/large/" + encodeURIComponent(file);
-const thumbUrl = (file) => "images/thumbs/" + encodeURIComponent(file);
-const heroUrl = (file) => "images/hero/" + encodeURIComponent(file);
-
-// ---------- Accueil : photos côte à côte ----------
-const heroRow = document.getElementById("hero-row");
-if (heroRow) {
-  HERO.forEach((h) => {
-    const img = document.createElement("img");
-    img.alt = "";
-    img.src = heroUrl(h.file);
-    img.width = h.w;
-    img.height = h.h;
-    // La largeur de chaque photo est proportionnelle à son format : toutes ont la même hauteur.
-    img.style.flexGrow = h.w / h.h;
-    img.style.flexBasis = "0";
-    heroRow.appendChild(img);
-  });
-}
 
 // ---------- Galerie ----------
 const grid = document.getElementById("grid");
 const viewer = document.getElementById("viewer");
+
+// Ordre d'affichage des catégories.
+const CATEGORIES = [
+  ["sport", "Sport"],
+  ["portrait", "Portraits"],
+  ["videos", "Vidéos"],
+  ["paysage", "Paysages"],
+  ["architecture", "Architecture"],
+  ["rue", "Rue"],
+];
+const rank = (key) => CATEGORIES.findIndex(([k]) => k === key);
 
 if (grid) {
   const lazyObserver = new IntersectionObserver(
@@ -33,8 +26,10 @@ if (grid) {
         lazyObserver.unobserve(img);
       }
     },
-    { rootMargin: "200px" }
+    { rootMargin: "1000px" }
   );
+
+  PHOTOS.sort((a, b) => rank(a.category) - rank(b.category));
 
   PHOTOS.forEach((photo, i) => {
     const btn = document.createElement("button");
@@ -43,11 +38,12 @@ if (grid) {
 
     const img = document.createElement("img");
     img.alt = photo.title || "Photo " + (i + 1);
-    img.loading = "lazy";
     img.decoding = "async";
     img.width = photo.w;
     img.height = photo.h;
-    img.dataset.src = thumbUrl(photo.file);
+    img.dataset.src = largeUrl(photo.file);
+    // La largeur est limitée pour que la photo entière tienne dans l'écran.
+    btn.style.setProperty("--ratio", photo.w / photo.h);
     lazyObserver.observe(img);
 
     btn.appendChild(img);
@@ -58,19 +54,12 @@ if (grid) {
 }
 
 // ---------- Catégories et vidéos ----------
-const CATEGORY_LABELS = {
-  paysage: "Paysages & nature",
-  architecture: "Architecture",
-  rue: "Rue",
-  portrait: "Portraits",
-  sport: "Sport",
-};
 // Photos de la catégorie affichée : le visualiseur ne parcourt que celles-ci.
 let visible = typeof PHOTOS !== "undefined" ? PHOTOS : [];
 
 const filters = document.getElementById("filters");
 if (grid && filters) {
-  const videos = document.getElementById("videos");
+  const videos = document.getElementById("video-list");
   VIDEOS.forEach((name, i) => {
     const video = document.createElement("video");
     video.src = "images/videos/" + encodeURIComponent(name) + ".mp4";
@@ -83,10 +72,13 @@ if (grid && filters) {
     video.setAttribute("aria-label", "Vidéo " + (i + 1));
     videos.appendChild(video);
   });
+  // Les vidéos s'insèrent dans le défilement, à leur place dans l'ordre des catégories.
+  const after = PHOTOS.findIndex((p) => rank(p.category) > rank("videos"));
+  grid.insertBefore(videos, grid.children[after] || null);
 
   const choose = (key) => {
     visible = PHOTOS.filter((p) => key === "tout" || p.category === key);
-    [...grid.children].forEach((btn) => {
+    grid.querySelectorAll(":scope > button").forEach((btn) => {
       btn.hidden = !(key === "tout" || btn.dataset.category === key);
     });
     videos.hidden = !(key === "tout" || key === "videos");
@@ -94,7 +86,7 @@ if (grid && filters) {
     [...filters.children].forEach((b) => b.setAttribute("aria-pressed", b.dataset.key === key));
   };
 
-  const choices = [["tout", "Tout"], ...Object.entries(CATEGORY_LABELS), ["videos", "Vidéos"]];
+  const choices = [["tout", "Tout"], ...CATEGORIES];
   choices.forEach(([key, label]) => {
     const b = document.createElement("button");
     b.type = "button";
