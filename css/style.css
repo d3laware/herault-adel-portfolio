@@ -246,10 +246,11 @@ body.no-scroll { overflow: hidden; }
 .gallery main.page { padding: 1rem clamp(0.5rem, 2vw, 2rem) 5rem; }
 .gallery .page-title { text-align: center; margin-bottom: 2rem; }
 
-/* Sur ordinateur : deux photos côte à côte. Sur téléphone : une seule. */
-.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; justify-items: center; gap: clamp(0.75rem, 1.5vw, 1.5rem); }
-.videos { display: contents; }
+/* Sur ordinateur : trois photos côte à côte, deux vidéos côte à côte. Sur téléphone : une seule. */
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: center; justify-items: center; gap: clamp(0.75rem, 1.5vw, 1.5rem); }
+.videos { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: inherit; }
 .videos video { width: 100%; }
+.videos-note { grid-column: 1 / -1; text-align: center; font-size: 0.85rem; color: var(--muted); }
 @media (max-width: 700px) {
-  .grid { grid-template-columns: minmax(0, 1fr); }
+  .grid, .videos { grid-template-columns: minmax(0, 1fr); }
 }
