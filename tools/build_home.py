@@ -145,12 +145,7 @@ def profile(contact: bool) -> str:
           <li><b>Casio EX-S10</b> <span>photo</span></li>
         </ul>
         <p class="note">Je filme en 4K. Pour des soucis d'upload, mes vidéos sont ici en 720p.</p>
-
-        <h2>Langues</h2>
-        <ul class="plain">
-          <li>Français</li>
-          <li>Anglais</li>
-        </ul>{contact_html}
+        {contact_html}
       </section>
 
     </div>'''
