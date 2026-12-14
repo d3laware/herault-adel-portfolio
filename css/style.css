@@ -303,3 +303,29 @@ body.no-scroll { overflow: hidden; }
 .filters button { font-family: var(--cond); font-weight: 500; font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; }
 .filters button i { font-family: var(--display); font-style: normal; font-weight: 800; font-size: 1.1em; margin-right: 0.45em; color: var(--accent); }
 .grid { gap: 6px; }
+
+/* À propos : trois colonnes, comme une fiche de présentation. */
+.about .page-title { margin-bottom: clamp(2rem, 5vw, 4rem); }
+.about-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(2rem, 5vw, 5rem); max-width: 90rem; }
+.about-col h2 { font-family: var(--display); font-weight: 800; text-transform: uppercase; letter-spacing: 0.02em; line-height: 1; font-size: clamp(2.2rem, 4.5vw, 3.8rem); margin: 0 0 1.2rem; }
+.about-col h2:not(:first-child) { margin-top: clamp(2.5rem, 5vw, 4rem); }
+.about-col p { color: #c9c7c4; margin-bottom: 1.2rem; }
+.about-col strong { color: var(--fg); font-weight: 600; }
+.about-col a { border-bottom: 1px solid var(--muted); }
+.about-col a.more { border-bottom-color: currentColor; }
+.skills, .domains, .contact-links, .job ul { list-style: none; }
+.skills li, .contact-links li { padding: 0.8rem 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; }
+.skills li:last-child, .contact-links li:last-child { border-bottom: 1px solid var(--line); }
+.skills span, .contact-links span { font-family: var(--cond); font-weight: 500; font-size: 0.85rem; color: var(--muted); }
+.note { font-family: var(--cond); font-size: 0.9rem; margin-top: 1rem; }
+.job { margin-bottom: 2.2rem; }
+.job h3 { font-size: clamp(1.2rem, 2vw, 1.6rem); font-weight: 600; line-height: 1.2; }
+.job .when { font-family: var(--cond); font-weight: 500; color: var(--muted); margin: 0.2rem 0 0.8rem; }
+.job .missions { margin-bottom: 0.3rem; }
+.job li { padding-left: 1.1rem; position: relative; color: #c9c7c4; }
+.job li::before { content: "•"; position: absolute; left: 0; color: var(--accent); }
+.domains { columns: 2; column-gap: 2rem; }
+.domains li { break-inside: avoid; padding: 0.35rem 0; font-size: clamp(1.1rem, 1.8vw, 1.4rem); }
+.domains a { border-bottom: 0; }
+.domains a:hover { color: var(--accent); }
+@media (max-width: 900px) { .about-grid { grid-template-columns: 1fr; } }
