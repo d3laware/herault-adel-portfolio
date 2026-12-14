@@ -6,6 +6,8 @@ const viewer = document.getElementById("viewer");
 
 // Ordre d'affichage des catégories.
 const CATEGORIES = [
+  ["creteil", "Créteil – Chambly", "Nationale 1 — US Créteil · Chambly FC — 12.12.2026"],
+  ["u18", "U18 R1", "U18 R1 — 13.12.2026"],
   ["sport", "Sport"],
   ["portrait", "Portraits"],
   ["videos", "Vidéos"],
@@ -76,6 +78,7 @@ if (grid && filters) {
   const after = PHOTOS.findIndex((p) => rank(p.category) > rank("videos"));
   grid.insertBefore(videos, grid.children[after] || null);
 
+  const caption = document.getElementById("filter-caption");
   const choose = (key) => {
     visible = PHOTOS.filter((p) => key === "tout" || p.category === key);
     grid.querySelectorAll(":scope > button").forEach((btn) => {
@@ -83,6 +86,7 @@ if (grid && filters) {
     });
     videos.hidden = !(key === "tout" || key === "videos");
     if (videos.hidden) videos.querySelectorAll("video").forEach((v) => v.pause());
+    caption.textContent = (CATEGORIES.find(([k]) => k === key) || [])[2] || "";
     [...filters.children].forEach((b) => b.setAttribute("aria-pressed", b.dataset.key === key));
   };
 
