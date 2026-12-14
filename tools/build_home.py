@@ -251,13 +251,13 @@ def main() -> None:
       </div>
     </section>
 
+    <section class="section" id="about">
+    {profile(False)}
+    </section>
+
     <section class="section" id="matchs">
       <h2>Sur le terrain</h2>
       <p class="lead">Mes derniers matchs, des tribunes aux vestiaires.</p>{matches}
-    </section>
-
-    <section class="section" id="about">
-    {profile(False)}
     </section>
 
     <section class="section" id="index">
