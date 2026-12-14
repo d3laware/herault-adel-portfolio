@@ -7,13 +7,13 @@ const viewer = document.getElementById("viewer");
 // Ordre d'affichage des catégories.
 const CATEGORIES = [
   ["creteil", "Créteil – Chambly", "Nationale 1 — US Créteil · Chambly FC — 12.12.2026"],
-  ["u18", "U18 R1", "U18 R1 — 13.12.2026"],
+  ["u18", "U18 R1", "13.12.2026"],
   ["sport", "Sport"],
   ["portrait", "Portraits"],
   ["videos", "Vidéos"],
   ["paysage", "Paysages"],
   ["architecture", "Architecture"],
-  ["rue", "Rue"],
+  ["rue", "Street"],
 ];
 const rank = (key) => CATEGORIES.findIndex(([k]) => k === key);
 
@@ -79,6 +79,7 @@ if (grid && filters) {
   grid.insertBefore(videos, grid.children[after] || null);
 
   const caption = document.getElementById("filter-caption");
+  const title = document.getElementById("page-title");
   const choose = (key) => {
     visible = PHOTOS.filter((p) => key === "tout" || p.category === key);
     grid.querySelectorAll(":scope > button").forEach((btn) => {
@@ -86,7 +87,10 @@ if (grid && filters) {
     });
     videos.hidden = !(key === "tout" || key === "videos");
     if (videos.hidden) videos.querySelectorAll("video").forEach((v) => v.pause());
-    caption.textContent = (CATEGORIES.find(([k]) => k === key) || [])[2] || "";
+    const cat = CATEGORIES.find(([k]) => k === key);
+    const count = key === "videos" ? VIDEOS.length + " vidéos" : visible.length + " photos";
+    title.textContent = cat ? cat[1] : "Galerie";
+    caption.textContent = [cat && cat[2], count].filter(Boolean).join(" · ");
     [...filters.children].forEach((b) => b.setAttribute("aria-pressed", b.dataset.key === key));
   };
 
@@ -94,7 +98,13 @@ if (grid && filters) {
   choices.forEach(([key, label]) => {
     const b = document.createElement("button");
     b.type = "button";
-    b.textContent = label;
+    const n = choices.findIndex(([k]) => k === key);
+    if (n > 0) {
+      const num = document.createElement("i");
+      num.textContent = String(n).padStart(2, "0");
+      b.append(num);
+    }
+    b.append(label);
     b.dataset.key = key;
     b.addEventListener("click", () => choose(key));
     filters.appendChild(b);

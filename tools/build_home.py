@@ -39,7 +39,7 @@ INDEX = [
     ("videos", "Vidéos", ""),
     ("paysage", "Paysages", "Mer / Nature / Ciel"),
     ("architecture", "Architecture", "Paris / Londres"),
-    ("rue", "Rue", ""),
+    ("rue", "Street", ""),
 ]
 
 
@@ -121,7 +121,7 @@ def main() -> None:
       </div>
       <div class="hero-text">
         <h1>Herault Adel</h1>
-        <p>Photographe &amp; vidéographe — matchs, sport, portrait, rue, paysage</p>
+        <p>Photographe &amp; vidéographe — matchs, sport, portrait, street, paysage</p>
       </div>
     </section>
 
