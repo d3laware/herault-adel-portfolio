@@ -1,5 +1,7 @@
 """Génère index.html (page d'accueil) à partir des miniatures et de js/photos.js.
 
+Génère aussi about.html (même bloc de présentation que l'accueil).
+
 Usage (depuis le dossier du projet), après build_images.py :
     python tools/build_home.py
 
@@ -67,6 +69,136 @@ def counts() -> dict:
     return result
 
 
+def profile(contact: bool) -> str:
+    """Bloc de présentation en trois colonnes (accueil et page À propos)."""
+    contact_html = """
+
+        <h2>Contact</h2>
+        <ul class="contact-links">
+          <li><span>E-mail</span><a href="mailto:heraultadel@gmail.com">heraultadel@gmail.com</a></li>
+          <li><span>Instagram</span><a href="https://instagram.com/adel.shoot">@adel.shoot</a></li>
+        </ul>""" if contact else ""
+    return f'''<div class="about-grid">
+
+      <section class="about-col">
+        <h2>Bonjour !</h2>
+        <p>Je m'appelle <strong>Adel</strong> et je suis <strong>photographe et vidéographe</strong> en Île-de-France, étudiant en licence Sciences pour l'ingénieur. Je photographie et je filme ce qui m'entoure : la lumière, les lieux, les instants qui passent.</p>
+        <p>Le sport est au centre de mon travail : j'aime capter l'intensité d'un match, des tribunes jusqu'aux vestiaires.</p>
+        <p>Je suis ouvert aux projets et collaborations en Île-de-France. Une question, une idée ? <a href="contact.html">Écrivez-moi</a>.</p>
+
+        <h2>Formations</h2>
+        <ul class="skills">
+          <li><b>Licence Sciences pour l'ingénieur</b> <span>UPEC · 2024 – 2027</span></li>
+          <li><b>Baccalauréat général</b> <span>Maths, NSI · 2024</span></li>
+        </ul>
+
+        <h2>Savoir-être</h2>
+        <ul class="plain">
+          <li>Esprit d'équipe</li>
+          <li>Écoute et empathie</li>
+          <li>Capacité d'analyse</li>
+          <li>Capacité à expliquer</li>
+        </ul>
+      </section>
+
+      <section class="about-col">
+        <h2>Expérience</h2>
+        <article class="job">
+          <h3>US Créteil – Chambly FC</h3>
+          <p class="when">Nationale 1 · 12.12.2026</p>
+          <p class="missions">Missions :</p>
+          <ul>
+            <li>Photos d'avant-match et de match</li>
+            <li>Tribunes et supporters</li>
+            <li>Célébrations de fin de match</li>
+          </ul>
+        </article>
+        <article class="job">
+          <h3>U18 R1</h3>
+          <p class="when">13.12.2026</p>
+          <p class="missions">Missions :</p>
+          <ul>
+            <li>Photos de match</li>
+            <li>Tunnel et entrée des joueurs</li>
+            <li>Vestiaires</li>
+          </ul>
+        </article>
+        <article class="job">
+          <h3>Reportages photo</h3>
+          <p class="when">Scoutisme et clubs de football</p>
+          <p class="missions">Missions :</p>
+          <ul>
+            <li>Prise de vue au reflex</li>
+            <li>Retouche sous Lightroom</li>
+          </ul>
+        </article>
+        <p><a class="more" href="gallery.html#creteil">Voir les matchs</a></p>
+      </section>
+
+      <section class="about-col">
+        <h2>Domaines de création</h2>
+        <ul class="domains">
+          <li><a href="gallery.html#sport">Sport</a></li>
+          <li><a href="gallery.html#portrait">Portrait</a></li>
+          <li><a href="gallery.html#rue">Street</a></li>
+          <li><a href="gallery.html#paysage">Paysage</a></li>
+          <li><a href="gallery.html#architecture">Architecture</a></li>
+          <li><a href="gallery.html#videos">Vidéo</a></li>
+        </ul>
+
+        <h2>Logiciels</h2>
+        <ul class="skills">
+          <li><b>Lightroom</b> <span>retouche photo</span></li>
+          <li><b>Blender</b> <span>modélisation 3D</span></li>
+        </ul>
+
+        <h2>Matériel</h2>
+        <ul class="skills">
+          <li><b>Sony A7 III</b> <span>photo</span></li>
+          <li><b>Lumix FZ45</b> <span>photo</span></li>
+          <li><b>Casio EX-S10</b> <span>photo</span></li>
+        </ul>
+        <p class="note">Je filme en 4K. Pour des soucis d'upload, mes vidéos sont ici en 720p.</p>
+
+        <h2>Langues</h2>
+        <ul class="plain">
+          <li>Français</li>
+          <li>Anglais</li>
+        </ul>{contact_html}
+      </section>
+
+    </div>'''
+
+
+def about_page() -> str:
+    return f'''<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>À propos — Herault Adel</title>
+  <meta name="description" content="Herault Adel, photographe et vidéographe en Île-de-France : formation, expérience, domaines de création, logiciels, matériel.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="about">
+  <header class="site-header">
+    <a class="logo" href="index.html">Portfolio</a>
+    <nav class="site-nav">
+      <a href="gallery.html">Galerie</a>
+      <a href="about.html" aria-current="page">À propos</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+  <main class="page">
+    <h1 class="page-title">À propos</h1>
+    {profile(True)}
+  </main>
+  <footer class="site-footer">© <script>document.write(new Date().getFullYear())</script> — Tous droits réservés</footer>
+</body>
+</html>
+'''
+
+
 def main() -> None:
     n = counts()
     rows = "\n".join(
@@ -130,6 +262,10 @@ def main() -> None:
       <p class="lead">Mes derniers matchs, des tribunes aux vestiaires.</p>{matches}
     </section>
 
+    <section class="section" id="about">
+    {profile(False)}
+    </section>
+
     <section class="section" id="index">
       <h2>Index</h2>
       <p class="lead">Photo / Vidéo</p>
@@ -147,6 +283,7 @@ def main() -> None:
 </html>
 '''
     (ROOT / "index.html").write_text(html, encoding="utf-8")
+    (ROOT / "about.html").write_text(about_page(), encoding="utf-8")
 
 
 if __name__ == "__main__":

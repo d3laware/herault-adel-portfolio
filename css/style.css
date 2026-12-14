@@ -329,3 +329,7 @@ body.no-scroll { overflow: hidden; }
 .domains a { border-bottom: 0; }
 .domains a:hover { color: var(--accent); }
 @media (max-width: 900px) { .about-grid { grid-template-columns: 1fr; } }
+
+.plain { list-style: none; }
+.plain li { padding: 0.25rem 0; color: #c9c7c4; }
+.section .about-grid { margin: 0; }
