@@ -7,3 +7,6 @@ const VIDEOS = [
   "VID_20261128_131743_836_bsl",
   "VID_20261130_133837_224_bsl",
 ];
+
+// Vidéos publiées avec leur son.
+const VIDEOS_WITH_SOUND = ["12122026uscreteil", "13122026vestiaireuscreteil"];

@@ -67,7 +67,7 @@ if (grid && filters) {
     video.src = "images/videos/" + encodeURIComponent(name) + ".mp4";
     video.poster = "images/videos/" + encodeURIComponent(name) + ".jpg";
     video.controls = true;
-    video.muted = true;
+    video.muted = !VIDEOS_WITH_SOUND.includes(name);
     video.loop = true;
     video.playsInline = true;
     video.preload = "none";

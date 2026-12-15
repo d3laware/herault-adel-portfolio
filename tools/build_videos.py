@@ -1,5 +1,7 @@
 """Génère les versions web (sans son) des vidéos et la liste js/videos.js.
 
+Les vidéos de KEEP_AUDIO gardent leur son ; les autres sont publiées sans piste audio.
+
 Usage (depuis le dossier du projet) :
     python tools/build_videos.py
 
@@ -18,6 +20,8 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "videos"
 OUT = ROOT / "images" / "videos"
 FFMPEG = imageio_ffmpeg.get_ffmpeg_exe()
+# Vidéos dont on garde le son (toutes les autres sont publiées sans piste audio).
+KEEP_AUDIO = {"12122026uscreteil", "13122026vestiaireuscreteil"}
 # Conversion HDR (HLG) -> couleurs standard.
 HDR = (
     "zscale=t=linear:npl=100,format=gbrpf32le,zscale=p=bt709,"
@@ -36,8 +40,10 @@ def main() -> None:
         if video.exists() and video.stat().st_mtime > path.stat().st_mtime:
             names.append(path.stem)  # déjà converti
             continue
-        subprocess.run([FFMPEG, "-v", "error", "-y", "-i", str(path),
-                        "-an", "-map_metadata", "-1", "-vf", filters,
+        audio = ["-c:a", "aac", "-b:a", "128k"] if path.stem in KEEP_AUDIO else ["-an"]
+        subprocess.run([FFMPEG, "-v", "error", "-y", "-i", str(path), "-map", "0:v:0",
+                        *(["-map", "0:a:0"] if path.stem in KEEP_AUDIO else []),
+                        *audio, "-map_metadata", "-1", "-vf", filters,
                         "-c:v", "libx264", "-crf", "23", "-preset", "slow",
                         "-movflags", "+faststart", str(video)], check=True)
         subprocess.run([FFMPEG, "-v", "error", "-y", "-ss", "2", "-i", str(video),
@@ -48,6 +54,9 @@ def main() -> None:
     lines = ["// Fichier généré par tools/build_videos.py — ne pas modifier à la main.", "const VIDEOS = ["]
     lines += [f'  "{n}",' for n in names]
     lines.append("];")
+    lines.append("")
+    lines.append("// Vidéos publiées avec leur son.")
+    lines.append("const VIDEOS_WITH_SOUND = [" + ", ".join(f'"{n}"' for n in names if n in KEEP_AUDIO) + "];")
     (ROOT / "js" / "videos.js").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 

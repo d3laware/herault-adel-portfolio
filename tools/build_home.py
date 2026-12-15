@@ -35,6 +35,12 @@ MATCHES = [
       "DSC03573-Avec-accentuation-Bruit", "DSC03661-Avec-accentuation-Bruit"]),
 ]
 
+# Vidéos de l'accueil (avec le son) : (fichier sans extension, titre, détail).
+FEATURED_VIDEOS = [
+    ("12122026uscreteil", "US Créteil – Chambly FC", "Célébrations · 12.12.2026"),
+    ("13122026vestiaireuscreteil", "U18 R1", "Vestiaire · 13.12.2026"),
+]
+
 # Index : (clé, titre, détail)
 INDEX = [
     ("creteil", "Créteil – Chambly", "Nationale 1 / 12.12.2026"),
@@ -202,6 +208,11 @@ def main() -> None:
         <div class="strip">{strip}</div>
         <a class="more" href="gallery.html#{key}">Voir tout le match</a>
       </article>'''
+    videos = "".join(f'''
+        <figure class="home-video">
+          <video controls playsinline preload="none" poster="images/videos/{name}.jpg" src="images/videos/{name}.mp4" aria-label="{escape(title)} — {escape(detail)}"></video>
+          <figcaption><b>{escape(title)}</b> <span>{escape(detail)}</span></figcaption>
+        </figure>''' for name, title, detail in FEATURED_VIDEOS)
     index = ""
     for i, (key, title, detail) in enumerate(INDEX, 1):
         unit = "vidéos" if key == "videos" else "photos"
@@ -246,6 +257,14 @@ def main() -> None:
     {profile(False)}
     </section>
 
+    <section class="section" id="videos">
+      <h2>En mouvement</h2>
+      <p class="lead">Célébrations et vestiaires, en vidéo.</p>
+      <div class="home-videos">{videos}
+      </div>
+      <p class="video-note">PS : je fais des vidéos en 4K, mais pour des soucis d'upload elles sont ici en 720p.</p>
+    </section>
+
     <section class="section" id="matchs">
       <h2>Sur le terrain</h2>
       <p class="lead">Mes derniers matchs, des tribunes aux vestiaires.</p>{matches}
@@ -264,6 +283,11 @@ def main() -> None:
     </section>
   </main>
   <footer class="site-footer">© <script>document.write(new Date().getFullYear())</script> — Tous droits réservés</footer>
+  <script>
+    // Une seule vidéo à la fois : lancer l'une met l'autre en pause.
+    const videos = document.querySelectorAll(".home-video video");
+    videos.forEach((v) => v.addEventListener("play", () => videos.forEach((o) => o !== v && o.pause())));
+  </script>
 </body>
 </html>
 '''

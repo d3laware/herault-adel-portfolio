@@ -333,3 +333,12 @@ body.no-scroll { overflow: hidden; }
 .plain { list-style: none; }
 .plain li { padding: 0.25rem 0; color: #c9c7c4; }
 .section .about-grid { margin: 0; }
+
+/* Vidéos de l'accueil */
+.home-videos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.home-video video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; }
+.home-video figcaption { padding-top: 0.6rem; }
+.home-video figcaption b { font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; margin-right: 0.8rem; }
+.home-video figcaption span { font-family: var(--cond); font-weight: 500; color: var(--muted); }
+.video-note { font-family: var(--cond); font-weight: 500; font-size: 0.9rem; color: var(--muted); margin-top: 1rem; }
+@media (max-width: 700px) { .home-videos { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; } }
