@@ -22,6 +22,9 @@ HERO = [
     ["P1120262-Avec-accentuation-Bruit", "DSC03069-Avec-accentuation-Bruit", "DSC03259-Avec-accentuation-Bruit", "P1100753"],
 ]
 
+# Photos recadrées en carré (1:1) dans la mosaïque.
+SQUARE = {"DSC02764-Avec-accentuation-Bruit"}
+
 # Matchs mis en avant : (clé de catégorie, titre, détail, photos).
 MATCHES = [
     ("creteil", "US Créteil – Chambly FC", "Nationale 1 · 12.12.2026",
@@ -55,7 +58,8 @@ def figure(name: str, href: str, lazy: bool) -> str:
     with Image.open(THUMBS / f"{name}.jpg") as im:
         w, h = im.size
     loading = ' loading="lazy" decoding="async"' if lazy else ""
-    return (f'<a href="{href}" style="flex-grow:{r:.4f}"><img src="images/thumbs/{name}.jpg" '
+    style = "flex:0 0 auto;aspect-ratio:1/1" if name in SQUARE else f"flex-grow:{r:.4f}"
+    return (f'<a href="{href}" style="{style}"><img src="images/thumbs/{name}.jpg" '
             f'width="{w}" height="{h}" alt=""{loading}></a>')
 
 
