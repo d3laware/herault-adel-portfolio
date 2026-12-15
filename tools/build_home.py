@@ -18,8 +18,8 @@ THUMBS = ROOT / "images" / "thumbs"
 
 # Deux rangées plein écran en haut de la page : l'étendue du travail (matchs, sport, portrait, paysage).
 HERO = [
-    ["DSC02200-Avec-accentuation-Bruit", "P1120262-Avec-accentuation-Bruit", "P1080688-3", "DSC03213-Avec-accentuation-Bruit"],
-    ["DSC03069-Avec-accentuation-Bruit", "DSC02764-Avec-accentuation-Bruit", "DSC03259-Avec-accentuation-Bruit", "P1100753"],
+    ["DSC02764-Avec-accentuation-Bruit", "DSC02200-Avec-accentuation-Bruit", "P1080688-3", "DSC03213-Avec-accentuation-Bruit"],
+    ["P1120262-Avec-accentuation-Bruit", "DSC03069-Avec-accentuation-Bruit", "DSC03259-Avec-accentuation-Bruit", "P1100753"],
 ]
 
 # Matchs mis en avant : (clé de catégorie, titre, détail, photos).
