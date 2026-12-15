@@ -33,6 +33,9 @@ def main() -> None:
                               capture_output=True, text=True, errors="replace").stderr
         filters = (HDR if "arib-std-b67" in info else "") + "scale='min(1280,iw)':-2,format=yuv420p"
         video = OUT / (path.stem + ".mp4")
+        if video.exists() and video.stat().st_mtime > path.stat().st_mtime:
+            names.append(path.stem)  # déjà converti
+            continue
         subprocess.run([FFMPEG, "-v", "error", "-y", "-i", str(path),
                         "-an", "-map_metadata", "-1", "-vf", filters,
                         "-c:v", "libx264", "-crf", "23", "-preset", "slow",
